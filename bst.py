@@ -76,7 +76,60 @@ class BST:
 
         return hasil 
 
-            
+    # mendeklarasikan fungsi delete yang akan digunakan untuk menghapus sebuah node dari BST.
+    # menggunakan 3 jenis skenario, 1. menghapus leaf node, 2. menghapus node dengan 1 child node, 3. menghapus node dengan 2 child node.
+    def delete(self, name):
+        current = self.root # menginisialisasi nilai current berupa nilai self.root
+        parent = None # menginisialisasi nilai parent saat ini, yakni None, karena kunci pembanding saat ini adalah root node
 
+        # mencari node yang ingin dihapus beserta parent node nya
+        while current is not None and current.name != name:
+            parent = current # mengisi nilai parent sama dengan nilai current 
+            if name < current.name: # jika node yang ingin dihapus memiliki nilai ord name yang lebih kecil dibanding name pada kunci pembanding saat ini, maka:
+                current = current.left # traverse pencarian node ke sisi kiri dengan mengubah kunci pembanding sekarang
+            else: # selain itu (berarti nilai ord name yang diberikan oleh user lebih besar dibanding current.name, maka:)
+                current = current.right # traverse pencarian node ke sisi kanan dengan mengubah kunci pembanding sekarang
 
+        if current is None: # jika nilai current ternyata None, maka:
+            return False # name tidak ditemukan
+
+        # jalur untuk penghapusan node yang memiliki 2 child node   
+        if current.left is not None and current.right is not None: # jika nilai variable current.left dan current.right tidak kosong, maka:
+            # cari node yang akan menggantikannya, yakni node terkecil dari sisi kanan right child node
+            succesor_parent = current
+            successor = current.right
+            while successor.left is not None:
+                successor_parent = successor
+                successor = successor.left
+
+            # overwrite atau ganti data current dengan data successor atau pengganti
+            current.name = successor.name
+            current.node = successor.node
+
+            # target yang dihapus digantikan posisinya oleh successor/penerus/pengganti
+            current = successor
+            parent = succesor_parent
+
+        # jalur untuk penghapusan node yang memiliki 0 atau 1 child node
+        child = current.left if current.left is not None else current.right # memetakan anak dari node tersebut adalah left child node, jika nilainya tidak None, kalau tidak terpenuhi nilai child ambil right child node
+
+        if parent is None:
+            self.root = child # node yang dihapus adalah root node
+        elif parent.left == current: 
+            parent.left  = child
+        else:
+            parent.right = child
         
+        return True 
+
+        # mendeklarasikan function height yang akan digunakan untuk mengetahui level dari BST
+        def height(self):
+            return self._height_helper(self.root)
+
+        # mendeklarasikan helper function _height_helper yang akan dipanggil oleh function height, untuk membantu menentukan tinggi dari BST
+        def _height_helper(self, node):
+            if node is None:
+                return 0
+            left_h = self._height_helper(node.left)
+            right_h = self._height_helper(node.right)
+            return 1 + max(left_h, right_h)
