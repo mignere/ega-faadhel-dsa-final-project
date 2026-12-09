@@ -18,7 +18,7 @@ class BST:
         new_node = BSTNode(name, node) # membuat objek BST Node baru dengan memanggil kelas BSTNode dengan argumen name, dan juga node nya. hasil pemanggilan kelas akan disimpan pada new_node
 
         # jalur 1, jika tree masih kosong, maka node yang ditambahkan pastinya akan menjadi root node. 
-        if self.root = None: # mengecek nilai self.root apakah masih None seperti saat diinisialisasi atau tidak. jika bernilai True, maka:
+        if self.root == None: # mengecek nilai self.root apakah masih None seperti saat diinisialisasi atau tidak. jika bernilai True, maka:
             self.root = new_node # ubah nilai self.root menjadi new_node, new_node yang pertama kali dimasukkan akan menjadi root node.
             return True
 
