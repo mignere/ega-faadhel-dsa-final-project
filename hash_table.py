@@ -68,4 +68,4 @@ class HashTable:
                 self.count -= 1 # decuct counter karena berkurang 1 node pada keseluruhan buckets
                 return True # mengembalikan nilai True jika operasi delete berhasil
 
-            return False # mengembalikan nilai False jika operasi delete gagal
+        return False # mengembalikan nilai False jika operasi delete gagal
