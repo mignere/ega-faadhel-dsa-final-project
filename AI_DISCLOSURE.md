@@ -16,6 +16,7 @@ This AI disclosure will be distinguished into 2 designated sections. 1 for Ega's
 | # | File / function | Tool dan prompt persis | Output AI | Kesalahan / keterbatasan (input, expected vs actual) | Perubahan (commit subject) | Verifikasi |
 |---|---|---|---|---|---|---|
 | 1 | (perencanaan, belum ada kode) | Claude; "How do i accomplish this task? Terlebih lagi soal ai disclosure. Gw bahkan overwhelmed mendengar istilah-istilah yang disebutin" | Penjelasan istilah + roadmap | Beda format find di catatan vs PDF | "b826650" | Membandingkan flag command dengan hlm. 1 PDF soal |
+| 2 | tests/* | Claude; "test file in python, gimana cara gw buat file test untuk sebuah file let's say hash_table.py dengan menggunakan pytest?" | Penjelasan cara membuat test file menggunakan pytest | - | "commit subject" | Eksekusi tiap test file yang dibuat dan melihatnya apakah berjalan dengan sesuai apa tidak | 
 
 
 ### AI CHAT SESSION LINK
