@@ -122,14 +122,14 @@ class BST:
         
         return True 
 
-        # mendeklarasikan function height yang akan digunakan untuk mengetahui level dari BST
-        def height(self):
-            return self._height_helper(self.root)
-
-        # mendeklarasikan helper function _height_helper yang akan dipanggil oleh function height, untuk membantu menentukan tinggi dari BST
-        def _height_helper(self, node):
-            if node is None:
-                return 0
-            left_h = self._height_helper(node.left)
-            right_h = self._height_helper(node.right)
-            return 1 + max(left_h, right_h)
+    # mendeklarasikan function height yang akan digunakan untuk mengetahui level dari BST
+    def height(self):
+        return self._height_helper(self.root)   
+    
+    # mendeklarasikan helper function _height_helper yang akan dipanggil oleh function height, untuk membantu menentukan tinggi dari BST
+    def _height_helper(self, node):
+        if node is None:
+            return 0
+        left_h = self._height_helper(node.left)
+        right_h = self._height_helper(node.right)
+        return 1 + max(left_h, right_h)
