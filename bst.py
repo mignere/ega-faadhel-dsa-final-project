@@ -37,9 +37,46 @@ class BST:
 
         # setelah nilai current == None, maka tidak masuk kondisi di atas.
         # menempelkan node baru ke kiri ataupun ke kanan. 
-        if name < parent.name # jika nilai ord dari name yang dimasukkan user lebih kecil dari name parent node, maka:
+        if name < parent.name: # jika nilai ord dari name yang dimasukkan user lebih kecil dari name parent node, maka:
             parent.left = new_node # masukkan node baru ke sebelah kiri parent node
-        else # selain itu (berarti nilai ord-nya lebih besar)
+        else: # selain itu (berarti nilai ord-nya lebih besar)
             parent.right = new_node # masukkan node baru ke sebelah kanan parent node
 
         return True # mengembalikan nilai boolean True jika operasi berjalan lancar
+
+    # mendeklarasikan function search yang akan digunakan untuk mencari letak suatu node dalam BST
+    def search(self, name): # mengambil argumen name
+        current = self.root # inisialisasi kunci pembanding saat ini, yakni root node.
+
+        while current is not None: # cek kondisi apakah kunci pembanding sekarang memiliki nilai None atau bukan, jika bukan:
+            if name == current.name: # cek apakah name yang diberikan user sebagai argumen memiliki nilai ord yang sama dengan nilai current.name? jika iya:
+                return current.node # node ketemu, kembalikan current.node ke user
+            elif name < current.name: # cek apakah name yang diberikan user sebagai argumen memiliki nilai ord yang lebih kecil dibanding nilai current.name? jika ita:
+                current = current.left # traverse pencarian node ke sisi kiri dengan mengubah kunci pembanding sekarang
+            else: # selain itu (berarti nilai ord name yang diberikan oleh user lebih besar dibanding current.name, maka:)
+                current = current.right # traverse pencarian node ke sisi kanan dengan mengubah kunci pembanding sekarang
+
+        return None # node tidak ditemukan di folder ini.
+
+    # mendeklarasikan function inorder yang akan digunakan untuk menelusuri seluruh node secara terurut (Kiri -> Parent -> Kanan)
+    def inorder(self):
+        hasil = [] # mendeklarasikan list bernama hasil yang akan menampung hasil nantinya
+        stack = [] # mendeklarasikan list bernama stack yang akan bertindak sebagai stack
+        current = self.root # inisialisasi kunci pembanding saat ini, yakni root node.
+
+        while current is not None or len(stack) > 0: # cek kondisi apakah nilai current saat ini bukan None atau panjang dari stack > 0, jika salah satunya bernilai True, maka:
+            while current is not None: # traverse node ke kiri hingga leaf node (ditandai dengan nilai current = None, makanya menggunakan while hanya jika nilai current != None)
+                stack.append(current) # masukkan node saat ini ke stack
+                current = current.left # geser ke kiri
+
+            current = stack.pop() # ubah nilai kunci pembanding saat ini dengan hasil pengeluaran dengan prinsip LIFO dari stack yang sudah dibuat sebelumnya.
+            hasil.append(current.name) # masukkan name cari current node ke list hasil
+
+            current = current.right # pindah ke cabang kanan
+
+        return hasil 
+
+            
+
+
+        
