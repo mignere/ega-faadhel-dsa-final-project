@@ -8,12 +8,13 @@ class HashTable:
         self.buckets = [[] for _ in range(self.size)] # membuat list dengan nama buckets, yang isinya list-list kecil bernama bucket dengan jumlah nilai size
 
     # mendeklarasikan fungsi hash yang digunakan untuk membuat hash digest dari path yang dimasukkan user
-    # algoritma hash-nya hanya akan menggunakan: total penjumlahan nilai ord tiap karakter pada path yang diberikan, diberikan operasi modulus dengan ukuran buckets yang ada
+    # algoritma hash-nya polynomial: h = h * 31 + ord(char), lalu di-modulus dengan ukuran buckets.
+    # penjumlahan ord saja membuat path dengan huruf sama beda urutan (misal "ab" dan "ba") selalu bertabrakan.
     def _hash(self, path):
-        total = 0 # inisialisasi variabel yang akan menampung total penjumlahan nilai ord dari tiap karakter path
-        for char in path: # menjumlahkan nilai ord masing-masing karakter yang ada pada path
-            total += ord(char)
-        return total % self.size # mengembalikan hash digest dari path yang merupakan total nilai ord path % ukuran buckets
+        h = 0 # menampung hash sementara
+        for char in path: # mengakumulasi tiap karakter menjadi satu nilai hash
+            h = (h * 31 + ord(char)) % self.size # modulus tiap langkah supaya angka tidak membesar terus
+        return h # mengembalikan hash digest dari path
 
     # mendeklarasikan fungsi resize yang akan dieksekusi bila load factor sudah melebihi 0.75
     # fungsi ini juga akan membesarkan ukuran buckets (dikali 2) dan meng-insert ulang semua item pada buckets dengan size yang baru
@@ -69,3 +70,12 @@ class HashTable:
                 return True # mengembalikan nilai True jika operasi delete berhasil
 
         return False # mengembalikan nilai False jika operasi delete gagal
+
+    # mendeklarasikan fungsi longest_chain untuk menghitung panjang chain terpanjang saat ini (dipakai untuk laporan)
+    # dihitung saat dipanggil supaya tetap benar setelah delete atau resize. O(size + count)
+    def longest_chain(self):
+        terpanjang = 0
+        for bucket in self.buckets:
+            if len(bucket) > terpanjang:
+                terpanjang = len(bucket)
+        return terpanjang
