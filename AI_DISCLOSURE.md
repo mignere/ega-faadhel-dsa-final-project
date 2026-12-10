@@ -14,6 +14,7 @@ This AI disclosure will be distinguished into 2 designated sections. 1 for Ega's
 | 7 | `experiments.py` (`ukur_bst`, `ukur_btree`, `cetak_tabel`); `REPORT.md`, `REPORT.pdf`; `README.md`; uji rilis `git format-patch` + `git am` | Codebuff; "Minta saran cara mengukur performa BST dan B-Tree" ; "Minta cek README.md dan sarankan bagian yang kurang" ; "Minta cek angka di REPORT.md dan sarankan cara menyajikan tabel" ; "Minta saran cara memastikan patch bisa di-am tanpa error" | `experiments.py`, `README.md`, `REPORT.md`, dan `REPORT.pdf` dibuat AI; saya periksa lalu commit | 1) Waktu eksperimen berubah antar run (tinggi dan jumlah node tetap). 2) Patch awal tidak memuat link GitHub dan README versi lama karena belum di-commit. 3) `stat` pada link menampilkan `ukuran: 0 B`, siklus hanya ditandai pada link ke folder induk | "9cf8f99", "3c4fb86", "81c1434", "0b625dd", "c7531f8" | Dua run `experiments.py` memberi tinggi dan jumlah node yang sama; PDF `/Count` = 2 halaman; `git am` di folder kosong → 30 commit, `pytest` 55 passed, `main.py` jalan |
 
 ### AI CHAT SESSION LINK
+Sesi chat Codebuff/Freebuff. Tidak ada tautan publik.
 
 ## FAADHEL'S SECTION
 ### AI USAGE
