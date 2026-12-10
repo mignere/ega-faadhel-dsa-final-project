@@ -71,3 +71,9 @@ python -m pytest -q
 ```
 
 Test berisi test bawaan `bst.py`/`hash_table.py`, test regresi bug yang sudah diperbaiki, test `btree.py` dan `graph.py`, serta test integrasi perintah `filesystem.py`, `cli.py`, dan `main.py`.
+
+## BATASAN YANG DIKETAHUI
+- **BST per folder melambat pada ribuan nama berurutan.** Nama yang masuk berurutan membuat BST menjadi rantai, jadi pencarian berjalan linear. Pada 10.000 file dalam satu folder, insert berurutan butuh sekitar 18 detik (18,33 s pada pengukuran terakhir). Indeks ukuran memakai B-Tree, bukan BST, supaya `find` tetap cepat.
+- **`cd` ke symlink ditolak.** Perintah `cd` hanya menerima folder asli. Link ke folder menjawab `error: ... adalah link, bukan folder`, supaya jalur kerja tidak berubah tanpa disadari.
+- **Nama berspasi tidak didukung.** Perintah dipisah menurut spasi, jadi nama seperti `my file.txt` tidak bisa dipakai. Gunakan nama tanpa spasi.
+- **Link ke link tidak diikuti `tree`.** `tree --follow-links` mengikuti satu tingkat link saja. Link yang targetnya link lain hanya ditampilkan sebagai teks, dan siklus lewat folder induk ditandai `[cycle]`.
