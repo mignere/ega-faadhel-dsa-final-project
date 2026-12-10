@@ -96,7 +96,9 @@ class BST:
         # jalur untuk penghapusan node yang memiliki 2 child node   
         if current.left is not None and current.right is not None: # jika nilai variable current.left dan current.right tidak kosong, maka:
             # cari node yang akan menggantikannya, yakni node terkecil dari sisi kanan right child node
-            succesor_parent = current
+            # nama variabel penampung induk successor harus konsisten (succesor_parent vs successor_parent),
+            # kalau tidak, subtree successor yang bukan anak kanan langsung akan hilang.
+            successor_parent = current
             successor = current.right
             while successor.left is not None:
                 successor_parent = successor
@@ -108,7 +110,7 @@ class BST:
 
             # target yang dihapus digantikan posisinya oleh successor/penerus/pengganti
             current = successor
-            parent = succesor_parent
+            parent = successor_parent
 
         # jalur untuk penghapusan node yang memiliki 0 atau 1 child node
         child = current.left if current.left is not None else current.right # memetakan anak dari node tersebut adalah left child node, jika nilainya tidak None, kalau tidak terpenuhi nilai child ambil right child node
