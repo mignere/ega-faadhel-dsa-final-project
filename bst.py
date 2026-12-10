@@ -12,6 +12,7 @@ class BST:
     # membuat fungsi inisialisasi dengan double under (dunder), yakni __init__
     def __init__(self):
         self.root = None # menginisialisasikan nilai root sebagai kosong.
+        self.last_visited = 0 # jumlah node yang dibandingkan pada search terakhir (dipakai untuk eksperimen)
 
     # mendeklarasikan fungsi insert yang akan digunakan pada saat menambahkan node baru pada BST
     def insert(self, name, node=None):
@@ -47,8 +48,10 @@ class BST:
     # mendeklarasikan function search yang akan digunakan untuk mencari letak suatu node dalam BST
     def search(self, name): # mengambil argumen name
         current = self.root # inisialisasi kunci pembanding saat ini, yakni root node.
+        self.last_visited = 0 # reset penghitung node yang dikunjungi untuk pencarian ini (dipakai untuk eksperimen)
 
         while current is not None: # cek kondisi apakah kunci pembanding sekarang memiliki nilai None atau bukan, jika bukan:
+            self.last_visited += 1 # satu node dibandingkan pada pencarian ini
             if name == current.name: # cek apakah name yang diberikan user sebagai argumen memiliki nilai ord yang sama dengan nilai current.name? jika iya:
                 return current.node # node ketemu, kembalikan current.node ke user
             elif name < current.name: # cek apakah name yang diberikan user sebagai argumen memiliki nilai ord yang lebih kecil dibanding nilai current.name? jika ita:
@@ -130,8 +133,24 @@ class BST:
     
     # mendeklarasikan helper function _height_helper yang akan dipanggil oleh function height, untuk membantu menentukan tinggi dari BST
     def _height_helper(self, node):
+        # traversal level-order iteratif (list sebagai antrian berindeks).
+        # versi rekursif gagal (RecursionError) pada 1.000 nama terurut yang membuat tree degenerasi.
         if node is None:
             return 0
-        left_h = self._height_helper(node.left)
-        right_h = self._height_helper(node.right)
-        return 1 + max(left_h, right_h)
+
+        queue = [node]
+        head = 0
+        level = 0
+
+        while head < len(queue):
+            level += 1
+            jumlah_level_ini = len(queue)
+            while head < jumlah_level_ini:
+                current = queue[head]
+                head += 1
+                if current.left is not None:
+                    queue.append(current.left)
+                if current.right is not None:
+                    queue.append(current.right)
+
+        return level
